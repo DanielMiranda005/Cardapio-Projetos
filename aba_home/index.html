@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Início | Boteco Copo Cheio</title>
+  <link rel="stylesheet" href="../css/aba_home.css" />
+  <link rel="shortcut icon" href="../Imagens/logo/logocopocheio.png" type="icone-logo">
+  <!-- link icones-->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="../Imagens/logo/logocopocheio.png" alt="Logo Copo Cheio">
+      </div>
+      <!-- menu para celulares ref: video menu hamburguer:curso em video -->
+      <button class="menu-toggle" aria-label="Abrir menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="../index.html" class="active">Início</a></li>
+          <li><a href="../cardapio/aba_pratosprincipais.html">Pratos</a></li>
+          <li><a href="../cardapio/aba_sobremesas.html">Sobremesas</a></li>
+          <li><a href="../cardapio/aba_bebidas.html">Bebidas</a></li>
+          <li><a href="../cardapio/aba_especiais.html">Menu especial</a></li>
+          <li><a href="../aba_login/login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- banner-promoçoes e eventos -->
+
+  <div class="carrossel">
+    <div class="slides">
+      <div class="slide"><a href="../cardapio/aba_bebidas.html"><img src="../Imagens/banner/banner-suco.png" alt="Imagem 1- suco"></a></div>
+      <div class="slide"><a href="../cardapio/aba_pratosprincipais.html"><img src="../Imagens/banner/banner-burguer.png" alt="Imagem 2- hamburguer"></a></div>
+      <div class="slide"><a href="../cardapio/aba_sobremesas.html"><img src="../Imagens/banner/banner-brownie.png" alt="Imagem 3- brownie"></a></div>
+    </div>
+  </div>
+  <!-- conteudo principal-->
+
+  <main class="container">
+    <h1 class="titulo">Bem-vindo ao Boteco Copo Cheio</h1>
+    <p class="subtitulo">Onde o sabor, a tradição e a alegria se encontram!</p>
+
+    <section class="texto-principal">
+      <p><strong>Desde 1998</strong>, o Boteco Copo Cheio é o ponto de encontro de quem valoriza comida boa, cerveja
+        gelada e aquele clima autêntico de boteco raiz.</p>
+      <p>Nossos pratos são preparados com ingredientes frescos e o tempero caseiro que só quem é da casa conhece. Seja
+        para um almoço reforçado, uma porção para compartilhar ou só aquele copo no fim do expediente, aqui é o seu
+        lugar.</p>
+      <p>Ambiente descontraído, atendimento de primeira e música boa completam a experiência.</p>
+    </section>
+
+    <section class="blocos">
+      <div class="bloco">
+        <h2>🍽️ Comida de verdade</h2>
+        <p>Receitas que passam de geração em geração, com gostinho de casa e porções generosas.</p>
+      </div>
+      <div class="bloco">
+        <h2>🥤Refrigerante</h2>
+        <p>Refrigerantes geladinhos para refrescar seu dia caloroso, com pedras de gelo e limão da preferência do cliente.</p>
+      </div>
+      <div class="bloco">
+        <h2>🎶 Clima descontraído</h2>
+        <p>Música ao vivo, samba de raiz e aquele clima que faz você querer ficar mais um pouquinho.</p>
+      </div>
+    </section>
+
+
+    <section class="Cardapio">
+      <h2>Conheça nosso cardápio completo</h2>
+      <p>Pratos irresistíveis, sobremesas artesanais e bebidas que agradam qualquer paladar.</p>
+      <a href="../cardapio/aba_pratosprincipais.html" class="cardapio-botao">Ver Cardápio</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <img src="../Imagens/logo/logocopocheio.png" alt="Logo">
+      <div class="footer-text">
+
+        <ul class="links">
+          <h3>Menu</h3>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../cardapio/aba_pratosprincipais.html">Pratos</a></li>
+          <li><a href="../cardapio/aba_sobremesas.html">Sobremesas</a></li>
+          <li><a href="../cardapio/aba_bebidas.html">Bebidas</a></li>
+          <li><a href="../cardapio/aba_especiais.html">Menu especial</a></li>
+        </ul>
+
+        <div class="Telefone">
+          <h3>Telefone:</h3>
+          <h6><i class="fas fa-phone"></i>+55 (11) 45678-0909</h6>
+          <h3><i class="fas fa-envelope"></i>Email:</h3>
+          <h6>BotecoCopocheio@gmail.com.br</h6>
+        </div>
+        <div class="redes-sociais">
+
+          <!-- icones redes-sociais -->
+
+          <ul class="links">
+            <li><a href="#" target="_blank"><i class="fab fa-facebook"></i></a></li>
+            <li><a href="#" target="_blank"><i class="fab fa-instagram"></i></a></li>
+            <li><a href="#" target="_blank"><i class="fab fa-twitter"></i></a></li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="footer-copy">
+    <p>&copy; 2025 Boteco Copo Cheio. Todos os direitos reservados.</p>
+  </div>
+  <!-- ref: menu responsivo  https://www.youtube.com/watch?v=5iGoLFkIVl4-->
+  <!-- JavaScript para o menu em telas menores de forma responsiva-->
+
+  <script>
+    const toggleButton = document.querySelector('.menu-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    toggleButton.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+  </script>
+
+
+</body>
+
+</html>

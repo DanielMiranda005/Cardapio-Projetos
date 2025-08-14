@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Gerente - Boteco Copo Cheio</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <img src="../Imagens/logo/logocopocheio.png" alt="Logo Copo Cheio">
+            </div>
+
+            <button class="menu-toggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1>Painel de Gerente - Gerenciamento de Pratos</h1>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="../gerenciamento/admin.pratos.html" class="active">Pratos</a></li>
+                    <li><a href="../gerenciamento/admin.sobremesas.html">Sobremesas</a></li>
+                    <li><a href="../gerenciamento/admin.bebidas.html">Bebidas</a></li>
+                    <li><a href="../index.html">Voltar</a></li>
+
+                </ul>
+            </nav>
+        </div>
+
+
+    </header>
+
+    <main class="container">
+        <section class="formulario">
+            <h2>Adicionar Novo Prato</h2>
+            <form id="formPrato">
+                <label for="prato">Nome do Prato:</label>
+                <input type="text" id="prato" name="prato" required>
+
+                <label for="descricao">Descrição:</label>
+                <input type="text" id="descricao" name="descricao" required>
+
+                <label for="preco">Preço:</label>
+                <input type="text" id="preco" name="preco" required>
+
+                <label for="imagem">URL da Imagem:</label>
+                <input type="text" id="imagem" name="imagem" required>
+
+                <button type="submit">Adicionar Prato</button>
+            </form>
+        </section>
+
+        <section class="cadastros">
+            <h2>Pratos Cadastrados</h2>
+            <div id="pratos-cadastrados" class="cadastradas">
+                <!-- Pratos cadastrados vão aparecer aqui -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Boteco Copo Cheio. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Adicionando novo prato
+        const formPrato = document.getElementById('formPrato');
+        formPrato.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const novoPrato = {
+                prato: document.getElementById('prato').value,
+                descricao: document.getElementById('descricao').value,
+                preco: document.getElementById('preco').value,
+                imagem: document.getElementById('imagem').value
+            };
+
+            fetch("http://127.0.0.1:3000/pratos", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(novoPrato)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Prato adicionado com sucesso:", data);
+                    carregarPratos();  // Recarregar a lista de pratos
+                })
+                .catch(error => {
+                    console.log("Erro ao adicionar prato:", error);
+                });
+        });
+
+        // Carregar os pratos cadastrados
+        function carregarPratos() {
+            fetch("http://127.0.0.1:3000/pratos")
+                .then(response => response.json())
+                .then(pratos => {
+                    const pratosContainer = document.getElementById('pratos-cadastrados');
+                    pratosContainer.innerHTML = ''; // Limpar lista existente
+                    pratos.forEach(prato => {
+                        const div = document.createElement('div');
+                        div.classList.add('item');
+                        div.innerHTML = `
+                            <img src="${prato.imagem}" alt="${prato.prato}" />
+                              <div class="item-content">
+                                <h3>${prato.prato}</h3>
+                                <p>${prato.descricao}</p>
+                                <span >${prato.preco}</span>
+                            </div>
+                                <div class="item-buttons">
+                             <button onclick="editarPrato(${prato.id})">Editar</button>
+                            <button onclick="excluirPrato(${prato.id})">Excluir</button>
+                            </div>
+                           
+                        `;
+                        pratosContainer.appendChild(div);
+                    });
+                })
+                .catch(error => {
+                    console.log("Erro ao carregar pratos:", error);
+                });
+        }
+
+        // Editar prato
+        function editarPrato(id) {
+            const novoNome = prompt('Digite o novo Nome:');
+            const novaDescricao = prompt('Digite a nova descrição:');
+            const novoPreco = prompt('Digite o novo preço:');
+            const novaImagem = prompt('Digite a nova URL da imagem:');
+            const pratoAtualizado = {
+                prato: novoNome,
+                descricao: novaDescricao,
+                preco: novoPreco,
+                imagem: novaImagem
+            };
+
+            fetch(`http://127.0.0.1:3000/pratos/${id}`, {
+                method: "PUT",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(pratoAtualizado)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Prato atualizado com sucesso:", data);
+                    carregarPratos();  // Recarregar a lista de pratos
+                })
+                .catch(error => {
+                    console.log("Erro ao editar prato:", error);
+                });
+        }
+
+        // Excluir prato
+        function excluirPrato(id) {
+            if (confirm('Tem certeza que deseja excluir este prato?')) {
+                fetch(`http://127.0.0.1:3000/pratos/${id}`, {
+                    method: "DELETE"
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log("Prato excluído com sucesso:", data);
+                        carregarPratos();  // Recarregar a lista de pratos
+                    })
+                    .catch(error => {
+                        console.log("Erro ao excluir prato:", error);
+                    });
+            }
+        }
+
+        // Carregar os pratos ao carregar a página
+        window.onload = carregarPratos;
+    </script>
+</body>
+
+</html>

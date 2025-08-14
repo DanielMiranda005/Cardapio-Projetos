@@ -1,0 +1,86 @@
+[
+  {
+    "id": 0,
+    "prato": "Feijoada Completa",
+    "descricao": "Com arroz branco, couve e farofa da casa.",
+    "preco": "R$ 45,00",
+    "imagem": "../Imagens/pratos_principais/feijoada.avif"
+  },
+  {
+    "id": 1,
+    "prato": "Picanha",
+    "descricao": "Com arroz branco, queijo parmesão ralado.",
+    "preco": "R$ 80,00",
+    "imagem": "../Imagens/pratos_principais/porcao_picanha.jpg"
+  },
+  {
+    "id": 2,
+    "prato": "Torresmo",
+    "descricao": "Com mandioca e fatias de limão.",
+    "preco": "R$ 35,90",
+    "imagem": "../Imagens/pratos_principais/Porção_torresmo.jpg"
+  },
+  {
+    "id": 3,
+    "prato": "Lanche da Casa",
+    "descricao": "Pão, carne de cupim, queijo-prato, tomate, linguiça e alface.",
+    "preco": "R$ 38,00",
+    "imagem": "../Imagens/pratos_principais/lanche-cupim.avif"
+  },
+  {
+    "id": 4,
+    "prato": "X-burguer",
+    "descricao": "Pão, hamburguer, queijo.",
+    "preco": "R$ 20,90",
+    "imagem": "../Imagens/pratos_principais/Mini-hamburguer.avif"
+  },
+  {
+    "id": 5,
+    "prato": "Coxinha",
+    "descricao": "Coxinha de frango /contém 6 unidades.",
+    "preco": "R$ 18,00",
+    "imagem": "../Imagens/pratos_principais/coxinha.avif"
+  },
+  {
+    "id": 6,
+    "prato": "Bolinho de Bacalhau",
+    "descricao": "Bolinho de bacalhau com batata /contém 5 unidades.",
+    "preco": "R$ 34,90",
+    "imagem": "../Imagens/pratos_principais/bolinhobacalhau.avif"
+  },
+  {
+    "id": 7,
+    "prato": "Pastel de Carne",
+    "descricao": "Carne seca.",
+    "preco": "R$ 13,00",
+    "imagem": "../Imagens/pratos_principais/pastelcarneseca.avif"
+  },
+  {
+    "id": 8,
+    "prato": "Camarão Empanado",
+    "descricao": "Camarão empanado acompanhado de catupiry /contém 6 unidades.",
+    "preco": "R$ 60,00",
+    "imagem": "../Imagens/pratos_principais/camaraoempanado.avif"
+  },
+  {
+    "id": 9,
+    "prato": "Bolinho Caipira",
+    "descricao": "Bolinho de carne /contém 5 unidades.",
+    "preco": "R$ 29,90",
+    "imagem": "../Imagens/pratos_principais/bolinho-Caipira.avif"
+  },
+  {
+    "id": 10,
+    "prato": "Batata Frita",
+    "descricao": "Porção de batata frita.",
+    "preco": "R$ 28,50",
+    "imagem": "../Imagens/pratos_principais/batata frita.jpg"
+  },
+  {
+    "id": 11,
+    "prato": "Calabresa Acebolada",
+    "descricao": "Porção de calabresa com cebola frita.",
+    "preco": "R$ 29,90",
+    "imagem": "../Imagens/pratos_principais/calabresa.jpg"
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 0,
+    "sobremesa": "Brownie com Sorvete",
+    "descricao": "Dois pedaços de brownie acompanhado com sorvete de creme.",
+    "preco": "R$11,50",
+    "imagem": "../Imagens/sobremesas/brownie-com-sorvete.webp"
+  },
+  {
+    "id": 1,
+    "sobremesa": "Petit Gateau",
+    "descricao": "Acompanhado com sorvete de creme com cobertura de chocolate.",
+    "preco": "R$25,00",
+    "imagem": "../Imagens/sobremesas/petit-gateau.jpg"
+  },
+  {
+    "id": 2,
+    "sobremesa": "Pastel de Chocolate",
+    "descricao": "Pastel recheado com chocolate e morango.",
+    "preco": "R$15,00",
+    "imagem": "../Imagens/sobremesas/pastel-de-chocolate-morango.png"
+  },
+  {
+    "id": 3,
+    "sobremesa": "Torta de Chocolate",
+    "descricao": "Torta de chocolate com avelã e pedaços de castanha.",
+    "preco": "R$18,00",
+    "imagem": "../Imagens/sobremesas/torta-chocolate.webp"
+  },
+  {
+    "id": 4,
+    "sobremesa": "Churros",
+    "descricao": "6 unidades acompanhado com um copo de doce de leite.",
+    "preco": "R$22,90",
+    "imagem": "../Imagens/sobremesas/churros.jpg"
+  },
+  {
+    "id": 5,
+    "sobremesa": "Pudim de Leite",
+    "descricao": "Pudim de leite com cauda caramelizada.",
+    "preco": "R$13,50",
+    "imagem": "../Imagens/sobremesas/Pudim-de-leite-condensado.webp"
+  },
+  {
+    "id": 6,
+    "sobremesa": "Mousse de Chocolate",
+    "descricao": "Mousse de chocolate.",
+    "preco": "R$13,90",
+    "imagem": "../Imagens/sobremesas/mousse-chocolate.jpg"
+  },
+  {
+    "id": 7,
+    "sobremesa": "Mousse de Limão",
+    "descricao": "Mousse de limão.",
+    "preco": "R$13,90",
+    "imagem": "../Imagens/sobremesas/mousse-limao.jpg"
+  },
+  {
+    "id": 8,
+    "sobremesa": "Mousse de Maracujá",
+    "descricao": "Mousse de maracujá.",
+    "preco": "R$13,90",
+    "imagem": "../Imagens/sobremesas/mousse-maracuja.jpg"
+  }
+]

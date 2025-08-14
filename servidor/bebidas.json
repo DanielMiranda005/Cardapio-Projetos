@@ -1,0 +1,65 @@
+[
+  {
+    "id": 0,
+    "bebida": "campari",
+    "descricao": "Bebida aperitiva clássica, levemente amarga. Perfeita para abrir o apetite.",
+    "preco": "R$15,90",
+    "imagem": "../Imagens/bebidas/campari.avif"
+  },
+  {
+    "id": 1,
+    "bebida": "licor 43",
+    "descricao": "Licor suave com notas de baunilha e frutas cítricas.",
+    "preco": "R$29,80",
+    "imagem": "../Imagens/bebidas/licor43.jpg"
+  },
+  {
+    "id": 2,
+    "bebida": "cointreau",
+    "descricao": "Licor de laranja francês, ideal para drinks sofisticados.",
+    "preco": "R$28,90",
+    "imagem": "../Imagens/bebidas/licor_cointreau.jpg"
+  },
+  {
+    "id": 3,
+    "bebida": "licor Drambuie",
+    "descricao": "É um extraordinário blend de whisky escocês envelhecido, mel de urze, especiarias e ervas aromáticas.",
+    "preco": "R$29,90",
+    "imagem": "../Imagens/bebidas/licordrambuie.jpg"
+  },
+  {
+    "id": 4,
+    "bebida": "jagermeister",
+    "descricao": "É uma bebida produzida a partir da infusão de 56 ervas, raízes, frutas e especiarias em álcool neutro.",
+    "preco": "R$22,90",
+    "imagem": "../Imagens/bebidas/jägermeister.jpg"
+  },
+  {
+    "id": 5,
+    "bebida": "Balde de heineken",
+    "descricao": "Contém 6 garrafas de Heineken.",
+    "preco": "R$36,00",
+    "imagem": "../Imagens/bebidas/baldeheineken.jpeg"
+  },
+  {
+    "id": 6,
+    "bebida": "caipirinha",
+    "descricao": "Sabores: limão, morango, maracujá e laranja. Com cachaça ou vodka.",
+    "preco": "A partir de R$24,90",
+    "imagem": "../Imagens/bebidas/caipirinha.avif"
+  },
+  {
+    "id": 7,
+    "bebida": "moscow mule",
+    "descricao": "Vodka, Ginger beer, Limão e espuma de gengibre.",
+    "preco": "R$34,90",
+    "imagem": "../Imagens/bebidas/moscowmule.jpg"
+  },
+  {
+    "id": 8,
+    "bebida": "vinho",
+    "descricao": "Consulte a disponibilidade com nossos atendentes.",
+    "preco": "A partir de R$36,90",
+    "imagem": "../Imagens/bebidas/vinhos.jpg"
+  }
+]

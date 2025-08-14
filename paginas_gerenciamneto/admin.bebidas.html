@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Gerente - Boteco Copo Cheio</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <header>
+       
+    <div class="container">
+      <div class="logo">
+        <img src="../Imagens/logo/logocopocheio.png" alt="Logo Copo Cheio">
+      </div>
+
+      <button class="menu-toggle" aria-label="Abrir menu">
+        <i class="fas fa-bars"></i>
+      </button>
+ <h1>Painel de Gerente - Gerenciamento de Bebidas</h1>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="../paginas_gerenciamneto/admin.pratos.html">Pratos</a></li>
+          <li><a href="../paginas_gerenciamneto/admin.sobremesas.html">Sobremesas</a></li>
+          <li><a href="../paginas_gerenciamneto/admin.bebidas.html" class="active">Bebidas</a></li>
+          <li><a href="../paginas_gerenciamneto/">Menu especial</a></li>
+        </ul>
+      </nav>
+    </div>
+  
+       
+    </header>
+
+    <main class="container">
+        <section class="formulario">
+            <h2>Adicionar Nova Bebida</h2>
+            <form id="formBebida">
+                <label for="bebida">Nome da Bebida:</label>
+                <input type="text" id="bebida" name="bebida" required>
+
+                <label for="descricao">Descrição:</label>
+                <input type="text" id="descricao" name="descricao" required>
+
+                <label for="preco">Preço:</label>
+                <input type="text" id="preco" name="preco" required>
+
+                <label for="imagem">URL da Imagem:</label>
+                <input type="text" id="imagem" name="imagem" required>
+
+                <button type="submit">Adicionar Bebida</button>
+            </form>
+        </section>
+
+        <section class="cadastros">
+            <h2>Bebidas Cadastradas</h2>
+            <div id="bebidas-cadastradas" class="cadastradas">
+                <!-- Bebidas cadastradas vão aparecer aqui -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Boteco Copo Cheio. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Adicionando nova bebida
+        const formBebida = document.getElementById('formBebida');
+        formBebida.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const novaBebida = {
+                bebida: document.getElementById('bebida').value,
+                descricao: document.getElementById('descricao').value,
+                preco: document.getElementById('preco').value,
+                imagem: document.getElementById('imagem').value
+            };
+
+            fetch("http://127.0.0.1:3000/bebidas", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(novaBebida)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Bebida adicionada com sucesso:", data);
+                carregarBebidas();  // Recarregar a lista de bebidas
+            })
+            .catch(error => {
+                console.log("Erro ao adicionar bebida:", error);
+            });
+        });
+
+        // Carregar as bebidas cadastradas
+        function carregarBebidas() {
+            fetch("http://127.0.0.1:3000/bebidas")
+                .then(response => response.json())
+                .then(bebidas => {
+                    const bebidasContainer = document.getElementById('bebidas-cadastradas');
+                    bebidasContainer.innerHTML = ''; // Limpar lista existente
+                    bebidas.forEach(bebida => {
+                        const div = document.createElement('div');
+                        div.classList.add('item');
+                        div.innerHTML = `
+                            <img src="${bebida.imagem}" alt="${bebida.bebida}" />
+                            <div class="item-content">
+                            <h3>${bebida.bebida}</h3>
+                            <p>${bebida.descricao}</p>
+                            <span>${bebida.preco}</span>
+                            </div>
+                            <div class="item-butoes">
+                            <button onclick="editarBebida(${bebida.id})">Editar</button>
+                            <button onclick="excluirBebida(${bebida.id})">Excluir</button>
+                            </div>
+                        `;
+                        bebidasContainer.appendChild(div);
+                    });
+                })
+                .catch(error => {
+                    console.log("Erro ao carregar bebidas:", error);
+                });
+        }
+
+        // Editar bebida
+        function editarBebida(id) {
+            const novaDescricao = prompt('Digite a nova descrição:');
+            const novoPreco = prompt('Digite o novo preço:');
+            const novaImagem = prompt('Digite a nova URL da imagem:');
+            const bebidaAtualizada = {
+                descricao: novaDescricao,
+                preco: novoPreco,
+                imagem: novaImagem
+            };
+
+            fetch(`http://127.0.0.1:3000/bebidas/${id}`, {
+                method: "PUT",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(bebidaAtualizada)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Bebida atualizada com sucesso:", data);
+                carregarBebidas();  // Recarregar a lista de bebidas
+            })
+            .catch(error => {
+                console.log("Erro ao editar bebida:", error);
+            });
+        }
+
+        // Excluir bebida
+        function excluirBebida(id) {
+            if (confirm('Tem certeza que deseja excluir esta bebida?')) {
+                fetch(`http://127.0.0.1:3000/bebidas/${id}`, {
+                    method: "DELETE"
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Bebida excluída com sucesso:", data);
+                    carregarBebidas();  // Recarregar a lista de bebidas
+                })
+                .catch(error => {
+                    console.log("Erro ao excluir bebida:", error);
+                });
+            }
+        }
+
+        // Carregar as bebidas ao carregar a página
+        window.onload = carregarBebidas;
+    </script>
+</body>
+</html>
+

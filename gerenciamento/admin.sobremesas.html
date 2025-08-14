@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Gerente - Boteco Copo Cheio</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="../Imagens/logo/logocopocheio.png" alt="Logo Copo Cheio">
+            </div>
+
+            <button class="menu-toggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1>Painel de Gerente - Gerenciamento de Sobremesas</h1>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="../gerenciamento/admin.pratos.html">Pratos</a></li>
+                    <li><a href="../gerenciamento/admin.sobremesas.html" class="active">Sobremesas</a></li>
+                    <li><a href="../gerenciamento/admin.bebidas.html">Bebidas</a></li>
+                    <li><a href="../index.html">Voltar</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="formulario">
+            <h2>Adicionar Nova Sobremesa</h2>
+            <form id="formSobremesa">
+                <label for="sobremesa">Nome da Sobremesa:</label>
+                <input type="text" id="sobremesa" name="sobremesa" required>
+
+                <label for="descricao">Descrição:</label>
+                <input type="text" id="descricao" name="descricao" required>
+
+                <label for="preco">Preço:</label>
+                <input type="text" id="preco" name="preco" required>
+
+                <label for="imagem">URL da Imagem:</label>
+                <input type="text" id="imagem" name="imagem" required>
+
+                <button type="submit">Adicionar Sobremesa</button>
+            </form>
+        </section>
+
+        <section class="cadastros">
+            <h2>Sobremesas Cadastradas</h2>
+            <div id="sobremesas-cadastradas" class="cadastradas">
+                <!-- Sobremesas cadastradas vão aparecer aqui -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Boteco Copo Cheio. Todos os direitos reservados.</p>
+    </footer>
+    <script>
+        // Adicionando nova sobremesa
+        const formSobremesa = document.getElementById('formSobremesa');
+        formSobremesa.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const novaSobremesa = {
+                sobremesa: document.getElementById('sobremesa').value,
+                descricao: document.getElementById('descricao').value,
+                preco: document.getElementById('preco').value,
+                imagem: document.getElementById('imagem').value
+            };
+
+            fetch("http://127.0.0.1:3000/sobremesas", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(novaSobremesa)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Sobremesa adicionada com sucesso:", data);
+                    carregarSobremesas();  // Recarregar a lista de sobremesas
+                })
+                .catch(error => {
+                    console.log("Erro ao adicionar sobremesa:", error);
+                });
+        });
+
+        // Carregar as sobremesas cadastradas
+        function carregarSobremesas() {
+            fetch("http://127.0.0.1:3000/sobremesas")
+                .then(response => response.json())
+                .then(sobremesas => {
+                    const sobremesasContainer = document.getElementById('sobremesas-cadastradas');
+                    sobremesasContainer.innerHTML = ''; // Limpar lista existente
+                    sobremesas.forEach(sobremesa => {
+                        const div = document.createElement('div');
+                        div.classList.add('item');
+                        div.innerHTML = `
+    <img src="${sobremesa.imagem}" alt="${sobremesa.sobremesa}" />
+    <div class="item-content">
+        <h3>${sobremesa.sobremesa}</h3>
+        <p>${sobremesa.descricao}</p>
+        <span>${sobremesa.preco}</span>
+    </div>
+    <div class="item-buttons">
+        <button onclick="editarSobremesa(${sobremesa.id})">Editar</button>
+        <button onclick="excluirSobremesa(${sobremesa.id})">Excluir</button>
+    </div>
+`;
+                        sobremesasContainer.appendChild(div);
+                    });
+                })
+                .catch(error => {
+                    console.log("Erro ao carregar sobremesas:", error);
+                });
+        }
+
+        // Editar sobremesa
+        function editarSobremesa(id) {
+            const novoNome = prompt('Digite o novo Nome:');
+            const novaDescricao = prompt('Digite a nova descrição:');
+            const novoPreco = prompt('Digite o novo preço:');
+            const novaImagem = prompt('Digite a nova URL da imagem:');
+            const sobremesaAtualizada = {
+                sobremesa: novoNome,
+                descricao: novaDescricao,
+                preco: novoPreco,
+                imagem: novaImagem
+            };
+
+            fetch(`http://127.0.0.1:3000/sobremesas/${id}`, {
+                method: "PUT",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(sobremesaAtualizada)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Sobremesa atualizada com sucesso:", data);
+                    carregarSobremesas();  // Recarregar a lista de sobremesas
+                })
+                .catch(error => {
+                    console.log("Erro ao editar sobremesa:", error);
+                });
+        }
+
+        // Excluir sobremesa
+        function excluirSobremesa(id) {
+            if (confirm('Tem certeza que deseja excluir esta sobremesa?')) {
+                fetch(`http://127.0.0.1:3000/sobremesas/${id}`, {
+                    method: "DELETE"
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log("Sobremesa excluída com sucesso:", data);
+                        carregarSobremesas();  // Recarregar a lista de sobremesas
+                    })
+                    .catch(error => {
+                        console.log("Erro ao excluir sobremesa:", error);
+                    });
+            }
+        }
+
+        // Carregar as sobremesas ao carregar a página
+        window.onload = carregarSobremesas;
+    </script>
+
+
+</body>
+
+</html>
